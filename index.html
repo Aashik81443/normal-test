@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Web Dev Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        glass: 'rgba(255, 255, 255, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-white overflow-x-hidden">
+
+    <div class="container mx-auto px-4 min-h-screen flex items-center justify-center py-10">
+        
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="glass-card rounded-3xl p-8 md:p-12 w-full max-w-2xl fade-in relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500"></div>
+            
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 text-center bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70">
+                Web Dev Mastery
+            </h1>
+            <p class="text-white/80 text-center mb-8 text-lg">
+                Test your knowledge in HTML, CSS, and WordPress. <br>
+                35 Questions • 20 Minutes • Infinite Glory
+            </p>
+
+            <form id="user-form" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-white/70 mb-2">Full Name</label>
+                    <input type="text" id="username" required 
+                        class="glass-input w-full px-4 py-3 rounded-xl placeholder-white/30 focus:ring-2 focus:ring-purple-400 transition-all"
+                        placeholder="Enter your name">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-white/70 mb-2">Email Address</label>
+                    <input type="email" id="email" required 
+                        class="glass-input w-full px-4 py-3 rounded-xl placeholder-white/30 focus:ring-2 focus:ring-purple-400 transition-all"
+                        placeholder="Enter your email">
+                </div>
+                
+                <button type="submit" 
+                    class="w-full btn-primary py-4 rounded-xl text-xl font-bold tracking-wide shadow-lg hover:shadow-purple-500/30 mt-4">
+                    Start Challenge
+                </button>
+            </form>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="hidden w-full max-w-4xl fade-in">
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-6 glass-card p-4 rounded-2xl">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-indigo-500 flex items-center justify-center font-bold" id="user-avatar">
+                        U
+                    </div>
+                    <div>
+                        <h3 class="font-semibold" id="display-name">User</h3>
+                        <div class="text-xs text-white/60">Web Developer</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="text-right">
+                        <div class="text-xs text-white/60">Time Remaining</div>
+                        <div class="text-xl font-mono font-bold text-yellow-400" id="timer">20:00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress -->
+            <div class="mb-8">
+                <div class="flex justify-between text-sm mb-2 text-white/70">
+                    <span>Question <span id="current-q-num">1</span>/35</span>
+                    <span id="progress-text">0%</span>
+                </div>
+                <div class="h-3 bg-black/20 rounded-full overflow-hidden backdrop-blur-sm">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-pink-500 to-purple-500 w-0 transition-all duration-500"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-3xl p-8 md:p-10 relative">
+                <div class="absolute -top-4 -right-4 bg-purple-600 text-white text-sm font-bold px-4 py-2 rounded-lg shadow-lg rotate-3">
+                    +10 Points
+                </div>
+                
+                <h2 class="text-2xl md:text-3xl font-bold mb-8 leading-snug" id="question-text">
+                    Loading Question...
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="options-container">
+                    <!-- Options injected by JS -->
+                </div>
+
+                <div class="mt-8 flex justify-between items-center">
+                    <button id="prev-btn" class="px-6 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                        Previous
+                    </button>
+                    <button id="next-btn" class="px-8 py-3 rounded-xl btn-primary font-semibold shadow-lg">
+                        Next Question
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden w-full max-w-2xl fade-in text-center">
+            <div class="glass-card rounded-3xl p-10 md:p-16 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-white/5 to-transparent pointer-events-none"></div>
+                
+                <div class="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl shadow-green-500/20 text-4xl">
+                    🏆
+                </div>
+
+                <h2 class="text-4xl font-bold mb-2">Quiz Completed!</h2>
+                <p class="text-white/70 mb-8" id="result-message">Great job on finishing the test.</p>
+
+                <div class="grid grid-cols-3 gap-4 mb-10">
+                    <div class="bg-white/5 p-4 rounded-2xl border border-white/10">
+                        <div class="text-xs text-white/50 uppercase tracking-wider mb-1">Score</div>
+                        <div class="text-2xl font-bold text-purple-400" id="final-score">0</div>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-2xl border border-white/10">
+                        <div class="text-xs text-white/50 uppercase tracking-wider mb-1">Accuracy</div>
+                        <div class="text-2xl font-bold text-blue-400" id="final-accuracy">0%</div>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-2xl border border-white/10">
+                        <div class="text-xs text-white/50 uppercase tracking-wider mb-1">Time</div>
+                        <div class="text-2xl font-bold text-pink-400" id="time-taken">00:00</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-4">
+                    <button onclick="location.reload()" class="w-full py-4 rounded-xl bg-white/10 hover:bg-white/20 font-semibold border border-white/10 transition-colors">
+                        Retake Quiz
+                    </button>
+                    <!-- <button class="w-full btn-primary py-4 rounded-xl text-xl font-bold shadow-lg">
+                        Download Certificate
+                    </button> -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
